@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكاشير | نظام المبيعات والمخزون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="auth" class="auth-wrap" hidden>
+  <!-- صفحة تسجيل الدخول (بنفس الستايل الحديث) -->
+  <div id="loginView" class="auth-card">
+    <div class="brand-badge" aria-hidden="true">🧾</div>
+    <h1>الكاشير</h1>
+    <p class="subtitle">سجّل دخولك لإدارة المبيعات والمخزون والحسابات</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" placeholder="example@mail.com" required autocomplete="email" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="pass">كلمة المرور</label>
+        <input id="pass" type="password" placeholder="6 حروف أو أرقام على الأقل" minlength="6" required autocomplete="current-password">
+        <button type="button" id="goForgot" class="link-btn">نسيت كلمة المرور؟</button>
+      </div>
+      <div class="auth-actions">
+        <button type="submit">تسجيل الدخول</button>
+        <button type="button" id="passkeyLoginBtn" class="passkey-btn">🔑 الدخول بـ Passkey</button>
+        <button type="button" id="googleBtn" class="google-btn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>المتابعة بحساب Google</span></button>
+        <button type="button" id="goSignup" class="alt">إنشاء حساب جديد</button>
+        <button type="button" id="guestBtn" class="guest-btn">الدخول كضيف (حفظ محلي على الجهاز)</button>
+      </div>
+    </form>
+    <p id="loginMsg" class="auth-msg" role="alert"></p>
+  </div>
+
+  <!-- صفحة إنشاء حساب جديد -->
+  <div id="signupView" class="auth-card" hidden>
+    <div class="brand-badge" aria-hidden="true">✨</div>
+    <h1>إنشاء حساب جديد</h1>
+    <p class="subtitle">اكتب اسم المستخدم والإيميل وكلمة المرور للبدء</p>
+    <form id="signupForm">
+      <div class="field">
+        <label for="regName">اسم المستخدم</label>
+        <input id="regName" type="text" placeholder="مثال: أحمد علي" required autocomplete="name" minlength="2">
+      </div>
+      <div class="field">
+        <label for="regEmail">البريد الإلكتروني</label>
+        <input id="regEmail" type="email" placeholder="example@mail.com" required autocomplete="email" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="regPass">كلمة المرور</label>
+        <input id="regPass" type="password" placeholder="6 حروف أو أرقام على الأقل" minlength="6" required autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="regPassConfirm">تأكيد كلمة المرور</label>
+        <input id="regPassConfirm" type="password" placeholder="اكتب كلمة المرور مرة أخرى" minlength="6" required autocomplete="new-password">
+      </div>
+      <div class="auth-actions">
+        <button type="submit">إنشاء الحساب</button>
+        <button type="button" id="googleBtnSignup" class="google-btn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span>التسجيل بحساب Google</span></button>
+        <button type="button" id="goLogin" class="alt">رجوع لتسجيل الدخول</button>
+      </div>
+    </form>
+    <p id="signupMsg" class="auth-msg" role="alert"></p>
+  </div>
+
+  <!-- صفحة نسيت كلمة المرور -->
+  <div id="forgotView" class="auth-card" hidden>
+    <div class="brand-badge" aria-hidden="true">🔐</div>
+    <h1>استعادة كلمة المرور</h1>
+    <p class="subtitle">اكتب بريدك الإلكتروني وهنبعتلك رابط تغيير الباسورد</p>
+    <form id="forgotForm">
+      <div class="field">
+        <label for="forgotEmail">البريد الإلكتروني</label>
+        <input id="forgotEmail" type="email" placeholder="example@mail.com" required autocomplete="email" dir="ltr">
+      </div>
+      <div class="auth-actions">
+        <button type="submit">إرسال رابط الاستعادة</button>
+        <button type="button" id="backToLogin" class="alt">رجوع لتسجيل الدخول</button>
+      </div>
+    </form>
+    <p id="forgotMsg" class="auth-msg" role="alert"></p>
+  </div>
+</section>
+
+<!-- الموقع نفسه بالستايل الكلاسيكي -->
+<div id="app" class="classic-app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧾</span>
+        <span>دفتر الكاشير</span>
+      </div>
+      <nav aria-label="التنقل الرئيسي">
+        <button type="button" data-p="sell">الرئيسية</button>
+        <button type="button" data-p="products">المنتجات</button>
+        <button type="button" data-p="stats">إحصائيات البيع</button>
+        <button type="button" data-p="money">الحسابات</button>
+        <button type="button" data-p="settings">الإعدادات</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="alerts"></div>
+
+  <main>
+    <!-- ===== 1. الرئيسية / الكاشير والفاتورة ===== -->
+    <section id="sell">
+      <div class="sell-layout">
+        <div class="sell-main">
+          <div class="box search-box">
+            <h2 class="section-title">نقطة البيع</h2>
+            <form id="codeLookupForm" class="scan">
+              <input id="q" type="search" placeholder="اكتب كود المنتج أو اسمه..." autocomplete="off">
+              <button type="button" data-scan="q" class="scan-btn">📷 مسح</button>
+              <button type="submit" id="quickAddBtn">إضافة</button>
+            </form>
+            <div id="pricePreview" class="price-preview" hidden></div>
+          </div>
+
+          <div id="results" class="list-stack" hidden></div>
+        </div>
+
+        <aside class="cart-box receipt-panel" aria-label="الفاتورة الحالية">
+          <div class="receipt-top">
+            <div class="receipt-logo">🧾 دفتر الكاشير</div>
+            <div class="receipt-sub">فاتورة مبيعات</div>
+            <div class="receipt-meta">
+              <span id="cartDate">--/--/----</span>
+              <span id="cartCount">٠ صنف</span>
+            </div>
+          </div>
+
+          <div class="receipt-cols">
+            <span>الصنف</span>
+            <span>الإجمالي</span>
+          </div>
+
+          <div id="cartItems" class="receipt-items"></div>
+
+          <div class="cart-footer">
+            <div class="cart-total-row">
+              <span>الإجمالي المطلوب</span>
+              <strong id="cartTotal">٠ ج.م</strong>
+            </div>
+            <button type="button" id="checkoutBtn" class="full-btn ok-btn" disabled>إتمام البيع وطباعة الفاتورة</button>
+            <button type="button" id="clearCart" class="full-btn alt danger-outline" hidden>تفريغ الفاتورة</button>
+          </div>
+          <div class="receipt-tear" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 2. المنتجات ===== -->
+    <section id="products">
+      <form id="pForm" class="box">
+        <h2 class="section-title">إضافة / تعديل منتج</h2>
+        <div class="scan">
+          <input id="code" placeholder="رقم / كود المنتج أو الباركود" required>
+          <button type="button" data-scan="code" class="scan-btn">📷 مسح</button>
+        </div>
+        <input id="name" placeholder="اسم المنتج" required>
+        <div class="grid-3">
+          <label class="mini-label">سعر الشراء (ج.م)
+            <input id="buyPrice" type="number" min="0" step="0.01" placeholder="0" required>
+          </label>
+          <label class="mini-label">سعر البيع (ج.م)
+            <input id="price" type="number" min="0" step="0.01" placeholder="0" required>
+          </label>
+          <label class="mini-label">الكمية بالمخزون
+            <input id="qty" type="number" min="0" step="1" placeholder="0" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="save" type="submit">إضافة المنتج</button>
+          <button type="reset" class="alt">مسح الخانات</button>
+        </div>
+      </form>
+      <div id="list" class="list-stack"></div>
+    </section>
+
+    <!-- ===== 3. إحصائيات البيع والمشتريات ===== -->
+    <section id="stats">
+      <form id="purchaseForm" class="box">
+        <h2 class="section-title">سجّل اللي اشتريته (تزويد بضاعة)</h2>
+        <p class="muted">اكتب اسم البضاعة والكمية وإجمالي سعر الشراء علشان يظهرلك في الإحصائيات والحسابات</p>
+        <input id="purName" placeholder="اسم البضاعة أو المنتج اللي اشتريته" required>
+        <div class="grid-2">
+          <input id="purQty" type="number" min="1" step="1" placeholder="الكمية" required>
+          <input id="purCost" type="number" min="0" step="0.01" placeholder="التكلفة الإجمالية (ج.م)" required>
+        </div>
+        <button type="submit" class="full-btn">حفظ في المشتريات</button>
+      </form>
+      <div id="statsContent"></div>
+    </section>
+
+    <!-- ===== 4. الحسابات والمكاسب ===== -->
+    <section id="money">
+      <div id="summary"></div>
+      <button id="editMoney" type="button" class="full-btn">تعديل مشتريات الشهر والهدف</button>
+    </section>
+
+    <!-- ===== 5. الإعدادات ===== -->
+    <section id="settings">
+      <div class="settings-grid">
+        <!-- بطاقة الحساب -->
+        <div class="box settings-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">👤</span>
+            <div>
+              <h2>الحساب والمزامنة</h2>
+              <p class="muted">بيانات الدخول وحالة حفظ البيانات</p>
+            </div>
+          </div>
+          <p id="who" class="meta-line"></p>
+          <p id="sync" class="sync-badge"></p>
+          <button id="logout" type="button" class="alt danger-outline full-btn">تسجيل خروج</button>
+        </div>
+
+        <!-- بطاقة المظهر -->
+        <div class="box settings-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">🎨</span>
+            <div>
+              <h2>المظهر</h2>
+              <p class="muted">اختيار الوضع الفاتح أو الداكن للدفتر</p>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>تبديل ألوان الواجهة</span>
+            <button id="theme" type="button" class="alt">فاتح / داكن</button>
+          </div>
+        </div>
+
+        <!-- بطاقة النسخ الاحتياطي والمشاركة -->
+        <div class="box settings-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">💾</span>
+            <div>
+              <h2>النسخ الاحتياطي والمشاركة</h2>
+              <p class="muted">احفظ نسخة من كل منتجاتك وفواتيرك أو شاركها مباشرة</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="backup" type="button">⬇️ تنزيل نسخة</button>
+            <button id="shareBackup" type="button" class="ok-btn">📤 مشاركة النسخة</button>
+          </div>
+        </div>
+
+        <!-- بطاقة تغيير كلمة مرور الحساب (تظهر فقط لحسابات الإيميل والباسورد) -->
+        <form id="changePassForm" class="box settings-card" hidden>
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">🔐</span>
+            <div>
+              <h2>تغيير باسورد الحساب</h2>
+              <p class="muted">متاحة فقط للحسابات المسجلة بالإيميل والباسورد</p>
+            </div>
+          </div>
+          <input id="curAcctPass" type="password" placeholder="الباسورد الحالي" required autocomplete="current-password">
+          <input id="newAcctPass" type="password" placeholder="الباسورد الجديد (6 حروف على الأقل)" minlength="6" required autocomplete="new-password">
+          <input id="newAcctPassConfirm" type="password" placeholder="تأكيد الباسورد الجديد" minlength="6" required autocomplete="new-password">
+          <button type="submit" class="full-btn">تحديث باسورد الحساب</button>
+        </form>
+
+        <!-- بطاقة مفاتيح المرور (Passkeys) -->
+        <div class="box settings-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">🔑</span>
+            <div>
+              <h2>مفاتيح المرور (Passkeys)</h2>
+              <p class="muted">سجّل أكتر من Passkey وسمّي كل واحدة باسم (موبايل، لابتوب، بصمة...)</p>
+            </div>
+          </div>
+          <p id="passkeyStatus" class="muted">غير مفعّل حالياً على هذا الجهاز.</p>
+          <div id="passkeyList" class="passkey-list"></div>
+          <input id="passkeyNameInput" type="text" placeholder="اسم الـ Passkey (مثال: آيفون إياد / لابتوب المحل)" maxlength="40">
+          <div class="form-actions">
+            <button id="enablePasskeyBtn" type="button">+ إضافة Passkey جديد</button>
+            <button id="lockWithPasskeyBtn" type="button" class="ok-btn" hidden>🔒 قفل الشاشة الآن</button>
+          </div>
+        </div>
+
+        <!-- بطاقة قفل صفحة الحسابات -->
+        <form id="pinForm" class="box settings-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">🔒</span>
+            <div>
+              <h2>قفل صفحة الحسابات</h2>
+              <p class="muted">باسورد إضافي لحماية الأرباح والمشتريات</p>
+            </div>
+          </div>
+          <input id="oldPin" type="password" placeholder="الباسورد الحالي (لو موجود)">
+          <input id="newPin" type="password" placeholder="الباسورد الجديد (سيبه فاضي لإلغائه)">
+          <button type="submit" class="full-btn">حفظ الباسورد</button>
+        </form>
+
+        <!-- منطقة الخطر -->
+        <div class="box settings-card danger-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">🗑️</span>
+            <div>
+              <h2>مسح كل ذاكرة التطبيق</h2>
+              <p class="muted">حذف جميع المنتجات والفواتير والمشتريات نهائياً</p>
+            </div>
+          </div>
+          <div class="form-actions" style="flex-direction:column">
+            <button id="clearAllData" type="button" class="alt danger-outline full-btn">مسح كل البيانات فقط</button>
+            <button id="deleteAccountBtn" type="button" class="danger-solid full-btn" hidden>حذف الحساب نهائياً</button>
+          </div>
+        </div>
+
+        <!-- إصدار التطبيق -->
+        <div class="box settings-card version-card">
+          <div class="sc-head">
+            <span class="sc-icon" aria-hidden="true">ℹ️</span>
+            <div>
+              <h2>عن التطبيق</h2>
+              <p class="muted">نظام دفتر الكاشير للمبيعات والمخزون</p>
+            </div>
+          </div>
+          <div class="version-row">
+            <span>إصدار التطبيق</span>
+            <strong class="version-badge">v2.0.0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- نافذة مشتريات الشهر والهدف -->
+<dialog id="welcome">
+  <form method="dialog" id="moneyForm">
+    <h2>بيانات الشهر</h2>
+    <p class="muted">اكتب اشتريت بضاعة بكام الشهر ده وهدف المكسب علشان الحسابات تتحدث تلقائياً.</p>
+    <label>اشتريت بضاعة بكام الشهر ده؟ (ج.م)
+      <input id="bought" type="number" min="0" step="0.01" required>
+    </label>
+    <label>إيه المكسب اللي عايز توصله؟ (ج.م)
+      <input id="target" type="number" min="0" step="0.01" required>
+    </label>
+    <div class="form-actions">
+      <button type="submit">حفظ</button>
+      <button type="submit" class="alt" value="skip" formnovalidate>بعدين</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- نافذة قفل الحسابات -->
+<dialog id="lock">
+  <form method="dialog">
+    <h2>صفحة محمية</h2>
+    <label>باسورد الحسابات
+      <input id="pin" type="password" placeholder="اكتب الباسورد">
+    </label>
+    <div class="form-actions">
+      <button type="submit" value="ok">فتح</button>
+      <button type="submit" class="alt" value="no">رجوع</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- نافذة مسح الباركود -->
+<dialog id="camera">
+  <h2>مسح الباركود</h2>
+  <p class="muted">وجّه الكاميرا على الباركود أو كود المنتج</p>
+  <div id="reader"></div>
+  <button id="closeCam" type="button" class="alt full-btn">قفل الكاميرا</button>
+</dialog>
+
+<!-- نافذة الفاتورة الجاهزة للطباعة -->
+<dialog id="receiptDialog">
+  <div id="receiptPrint" class="receipt"></div>
+  <div class="form-actions no-print">
+    <button type="button" id="printReceipt" class="ok-btn">🖨️ طباعة الفاتورة</button>
+    <button type="button" id="closeReceipt" class="alt">إغلاق</button>
+  </div>
+</dialog>
+
+<!-- نافذة تأكيد مسح كل البيانات -->
+<dialog id="confirmDeleteDialog">
+  <form method="dialog">
+    <h2>تأكيد مسح كل البيانات</h2>
+    <p id="confirmDeleteHint" class="muted">اكتب كلمة المرور للتأكيد.</p>
+    <label id="confirmDeleteLabel">التأكيد
+      <input id="deletePassInput" type="password" placeholder="اكتب الباسورد للتأكيد" required>
+    </label>
+    <div class="form-actions">
+      <button type="submit" value="confirm" class="danger-solid">مسح نهائي</button>
+      <button type="submit" value="cancel" class="alt" formnovalidate>إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- نافذة تأكيد حذف الحساب نهائياً -->
+<dialog id="deleteAccountDialog">
+  <form method="dialog">
+    <h2>⚠️ حذف الحساب نهائياً</h2>
+    <p id="deleteAccountHint" class="muted">سيتم حذف حسابك وجميع بياناتك (المنتجات والفواتير والمشتريات) نهائياً ولا يمكن استرجاعها.</p>
+    <label id="deleteAccountLabel">التأكيد
+      <input id="deleteAccountInput" type="password" placeholder="اكتب الباسورد للتأكيد" required>
+    </label>
+    <div class="form-actions">
+      <button type="submit" value="confirm" class="danger-solid">حذف الحساب نهائياً</button>
+      <button type="submit" value="cancel" class="alt" formnovalidate>إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
